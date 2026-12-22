@@ -31,6 +31,7 @@
   }
   /* minutes after midnight → "8 am", "12:30 pm" */
   function clock(m) {
+    if (m === 1440) return 'midnight';
     m = ((m % 1440) + 1440) % 1440;
     var h = Math.floor(m / 60), mm = m % 60, h12 = ((h + 11) % 12) + 1;
     return h12 + (mm ? ':' + (mm < 10 ? '0' : '') + mm : '') + (h >= 12 ? ' pm' : ' am');
